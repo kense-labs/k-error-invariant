@@ -15,5 +15,10 @@ fn main() {
 
     // 03: first_failed_rule preserved
     assert(led.first_failed_rule == 2 && led.checked == 4 && led.violations == 3);
+
+    // 04: invalid rule_id / severity diagnostic
+    let rc_inv = error_invariant::check_invariant(led, -1, true, 0);
+    assert(rc_inv == 1 && error_invariant::invariant_diagnostic(rc_inv) == "invalid rule_id or severity");
+    assert(error_invariant::invariant_diagnostic(0) == "ok");
     print("E2E OK");
 }
