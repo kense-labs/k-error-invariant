@@ -1,6 +1,6 @@
 # k-error-invariant
 
-K0079 · 运行时约束检查 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0079 · 运行时约束检查 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 运行时约束检查与违规账本，区分提示(0)、强制(1)与致命(2)级别，记录首次违规规则号并按级别返回通过或失败。
 
@@ -11,7 +11,7 @@ K0079 · 运行时约束检查 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import error_invariant;`：
 
 ```sh
-k add kense-labs/k-error-invariant --version "^0.1.0"
+k add kense-labs/k-error-invariant --version "^0.1.1"
 k lock
 k audit
 ```
