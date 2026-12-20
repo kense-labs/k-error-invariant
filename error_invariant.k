@@ -1,6 +1,6 @@
 namespace error_invariant;
 import std;
-import .internal.core;
+import .internal.error_invariant_core;
 
 struct InvariantLedger {
     checked:           i64  = 0,
@@ -17,7 +17,7 @@ fn invariant_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn check_invariant(led: InvariantLedger&, rule_id: i64, holding: bool, severity: i64) -> i64 {
-    if rule_id < 0 || !core::valid_severity(severity) {
+    if rule_id < 0 || !error_invariant_core::valid_severity(severity) {
         return 1;
     }
     led.checked += 1;
