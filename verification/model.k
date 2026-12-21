@@ -30,4 +30,11 @@ fn main() {
             }
         }
     }
+    var led = error_invariant::InvariantLedger { .. };
+    let r1 = error_invariant::check_range(led, 1, 5, 0, 10, 1);
+    let r2 = error_invariant::check_non_null(led, 2, 0, 1);
+    let bps = error_invariant::violation_rate_bps(led);
+    let dirty = !error_invariant::is_clean(led);
+    error_invariant::reset_ledger(led);
+    law(k, true, r1 == 0 && r2 == 2, bps == 5000 && dirty && error_invariant::is_clean(led));
 }

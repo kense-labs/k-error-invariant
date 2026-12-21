@@ -3,8 +3,13 @@
 建议导入名为 `error_invariant`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-check_invariant(input, options) -> Result
-invariant_diagnostic(error) -> Diagnostic
+check_invariant(led, rule_id, holding, severity) -> i64
+check_range(led, rule_id, val, lo, hi, severity) -> i64
+check_non_null(led, rule_id, val, severity) -> i64
+is_clean(led) -> bool
+violation_rate_bps(led) -> i64
+reset_ledger(led)
+invariant_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |
