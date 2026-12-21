@@ -9,14 +9,14 @@ struct InvariantLedger {
     halted:            bool = false,
 }
 
-fn invariant_diagnostic(rc: i64) -> const u8[:] {
+inline fn invariant_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid rule_id or severity"; }
     if rc == 2 { return "invariant violated"; }
     return "fatal invariant violation";
 }
 
-fn check_invariant(led: InvariantLedger&, rule_id: i64, holding: bool, severity: i64) -> i64 {
+inline fn check_invariant(led: InvariantLedger&, rule_id: i64, holding: bool, severity: i64) -> i64 {
     if rule_id < 0 || !error_invariant_core::valid_severity(severity) {
         return 1;
     }
