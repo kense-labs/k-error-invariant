@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `71b155f8983d61fb6c51266d6c647d49a6a1277e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `e9a452b6bd387d72fe99ef0e670087d53aaaef8b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为运行时约束检查与违规账本，区分提示(0)、强制(1)与致命(2)级别，记录首次违规规则号并按级别返回通过或失败。
-- [独立判据及枚举](model.k) 生成 30 个观察值，期望为真的有 8 个，为假的有 22 个。
+- [独立判据及枚举](model.k) 生成 31 个观察值，期望为真的有 9 个，为假的有 22 个。
 - 输入边界为枚举约束成立/不成立与严重级别 -1..3，验证违规计数、致命标志置位与首违规则保留。
-- 契约文件 SHA-256 为 `1479469bcbc889a61d8ad8fa36bfc5f8c1522adf5c3d0717b8593d2ff38877fc`。
+- 契约文件 SHA-256 为 `cdaff07c0582635b96176889c304e854c4637340afba42016908dcc582b62534`。
 
 ## 结果
 
 ```text
-states: 59 generated, 30 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=29 Evaluate=29
-VERDICT: PASS
 states: 61 generated, 31 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=30 Evaluate=30
+VERDICT: PASS
+states: 63 generated, 32 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=31 Evaluate=31
 VERDICT: PASS
 ```
 
